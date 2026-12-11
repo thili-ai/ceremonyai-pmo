@@ -10,7 +10,7 @@ Version 0.1 · [Apache 2.0](LICENSE) · Runs on your machine · Bring your own m
 
 ## Quick start
 
-You need Node.js 20 or newer and [Claude Code](https://claude.com/claude-code).
+You need Node.js 20 or newer and a coding agent that reads skills: [Claude Code](https://claude.com/claude-code) (tested), or another such as [pi](https://github.com/earendil-works/pi) with a strong hosted model. See [Which agents and models](#which-agents-and-models).
 
 ```sh
 npm install -g ceremonyai-pmo
@@ -22,7 +22,7 @@ Then, for each idea, make a folder and start:
 ```sh
 mkdir book-club && cd book-club
 ceremony init           # shows what it will create and asks first
-claude
+claude                  # or start your own agent, such as pi
 ```
 
 Ask: **"Start a brief for a book club scheduler."**
