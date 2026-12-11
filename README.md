@@ -1,12 +1,33 @@
+<div align="center">
+
+<img src="docs/images/thili-ai-mark.png" alt="Thili.AI" width="96">
+
 # CeremonyAI PMO
 
-**Your PMO office inside your coding agent.** Take an idea to a reviewed brief, charter, function design, user flows and UI mockups, then hand it to your coding agent to build.
+**Your PMO office inside your coding agent.**
 
-CeremonyAI PMO defines **what** to build. Your coding agent decides **how**.
+Take an idea to a reviewed brief, charter, function design, user flows and UI mockups,<br>
+then hand it to your coding agent to build.
 
-Version 0.1 · [Apache 2.0](LICENSE) · Runs on your machine · Bring your own model
+[![npm](https://img.shields.io/npm/v/ceremonyai-pmo?color=f5b800)](https://www.npmjs.com/package/ceremonyai-pmo)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-ff6b35)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%E2%89%A520-555)](https://nodejs.org)
 
-![Claude Code loads the ceremony-brief skill and asks the first interview question](docs/images/briefstart.png)
+[Quick start](#quick-start) · [The steps](#the-steps) · [How it works](#how-it-works) · [FAQ](#faq) · [Formats](docs/FORMATS.md)
+
+</div>
+
+---
+
+## Why
+
+- **Coding agents build fast, and they build what you asked for.** When the plan is vague, they build the wrong thing quickly.
+- **CeremonyAI PMO gives you a reviewed plan first.** Your agent interviews you, five critics challenge the brief, and each later step builds on the one before. CeremonyAI PMO defines **what** to build; your coding agent decides **how**.
+- **Everything stays yours.** Plain Markdown in your project folder, on your machine, with your own agent and model. No account, no server.
+
+```
+Brief → Red Team → Charter → Function design → User flows → UI mockups → Hand-off
+```
 
 ## Quick start
 
@@ -27,6 +48,8 @@ claude                  # or start your own agent, such as pi
 
 Ask: **"Start a brief for a book club scheduler."**
 
+![Claude Code loads the ceremony-brief skill and asks the first interview question](docs/images/briefstart.png)
+
 Your agent interviews you one question at a time and writes `pmo/brief.md`. When the brief is done, ask it to **"red team it"**, then **"write the charter"**, and so on through the steps below. In a new conversation, ask **"Where were we?"**
 
 You can also run `ceremony init` in an existing project to plan a new feature there.
@@ -45,9 +68,14 @@ You can also run `ceremony init` in an existing project to plan a new feature th
 
 Each step builds on the ones before it. Every document is plain Markdown that you can read, edit and commit.
 
+<details>
+<summary><b>See a Red Team verdict</b></summary>
+
 ![The Red Team verdict: the risks the five critics agree on, the disagreements still open, and the fixes proposed for the brief](docs/images/redteamverdict.png)
 
 *A Red Team verdict: what the critics agree on, where they still disagree, and the fixes they propose. You accept, reject or change each fix.*
+
+</details>
 
 ## How it works
 
@@ -91,9 +119,35 @@ CeremonyAI PMO  ~/book-club
 Next: run ceremony check brief
 ```
 
-<!-- screenshot: a UI mockup in the browser -->
+## FAQ
 
-## Commands
+**Does `ceremony` call a model?**
+No. Your coding agent does all the writing, with the model you already use. The `ceremony` command only checks documents and reports status.
+
+**Where does my data go?**
+Nowhere new. Your documents stay in your project folder. Your model provider receives what your agent sends it, as with any other work in your agent.
+
+**Can I edit the documents by hand?**
+Yes. They are plain Markdown. `ceremony status` notices the edit, and `ceremony check` tells you if the structure needs fixing.
+
+**What if the brief changes after later steps are written?**
+`ceremony status` marks the later documents as possibly out of date, so you can ask your agent to update them.
+
+**Can I use it in an existing project?**
+Yes. Run `ceremony init` in the project folder and plan the new feature there. It only adds `pmo/`, `.ceremony/` and a short section in `CLAUDE.md` and `AGENTS.md`, and asks first.
+
+**Which agents does it work with?**
+See [Which agents and models](#which-agents-and-models).
+
+## Which agents and models
+
+- **Claude Code:** tested.
+- **Other agents that read skills from `~/.agents/skills/`**, such as [pi](https://github.com/earendil-works/pi): these should work with a strong hosted model. The Red Team step works best in agents that can run each critic separately.
+- **Small local models:** not supported yet. In our tests they loaded the skills but skipped the interview and made up the content.
+
+## Reference
+
+### Commands
 
 | Command | What it does |
 |---|---|
@@ -104,7 +158,7 @@ Next: run ceremony check brief
 
 Run `ceremony --help` for the options.
 
-## Where your files go
+### Where your files go
 
 | Folder | Holds |
 |---|---|
@@ -113,12 +167,6 @@ Run `ceremony --help` for the options.
 | `~/.ceremony/` | Which skill version you have installed, and copies of skills it replaced |
 
 Nothing is sent anywhere by `ceremony`. Your model provider receives what your agent sends it.
-
-## Which agents and models
-
-- **Claude Code:** tested.
-- **Other agents that read skills from `~/.agents/skills/`**, such as [pi](https://github.com/earendil-works/pi): these should work with a strong hosted model. The Red Team step works best in agents that can run each critic separately.
-- **Small local models:** not supported yet. In our tests they loaded the skills but skipped the interview and made up the content.
 
 ## Not in version 0.1
 
@@ -131,4 +179,9 @@ Nothing is sent anywhere by `ceremony`. Your model provider receives what your a
 
 [Apache License 2.0](LICENSE). Copyright 2026 Thili Dot AI Private Limited.
 
-The license does not grant rights to the CeremonyAI name or logo.
+The license does not grant rights to the CeremonyAI or Thili.AI names or logos.
+
+<div align="center">
+<br>
+Made by <a href="https://thili.ai">Thili.AI</a>
+</div>

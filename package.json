@@ -1,6 +1,6 @@
 {
   "name": "ceremonyai-pmo",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Plan a product with your own coding agent: brief, Red Team, charter, function design, user flows, UI mockups and a hand-off pack, as Markdown in your project.",
   "keywords": [
     "pmo",

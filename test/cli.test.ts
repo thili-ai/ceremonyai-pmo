@@ -104,3 +104,18 @@ test("the project root is found from a subfolder", async () => {
   assert.equal(r.code, 0, r.out);
   assert.ok(existsSync(join(root, ".ceremony/state.json")));
 });
+
+test("output to a closed pipe ends quietly, without an EPIPE crash", async () => {
+  const { spawn } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const bin = fileURLToPath(new URL("../src/bin.js", import.meta.url));
+  for (let i = 0; i < 5; i++) {
+    const child = spawn(process.execPath, [bin, "--help"], { stdio: ["ignore", "pipe", "pipe"] });
+    child.stdout.destroy(); // the reader goes away before anything is written
+    let stderr = "";
+    child.stderr.on("data", (d: Buffer) => (stderr += d.toString()));
+    const code = await new Promise<number | null>((done) => child.on("close", done));
+    assert.doesNotMatch(stderr, /EPIPE|Unhandled/);
+    assert.equal(code, 0);
+  }
+});

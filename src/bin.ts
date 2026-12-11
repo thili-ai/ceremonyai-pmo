@@ -2,6 +2,15 @@
 import { createInterface } from "node:readline/promises";
 import { main } from "./cli.js";
 
+// When the reader of our output goes away (for example `ceremony status | head -1`),
+// stop quietly instead of crashing with an EPIPE stack trace.
+for (const stream of [process.stdout, process.stderr]) {
+  stream.on("error", (err: NodeJS.ErrnoException) => {
+    if (err.code === "EPIPE") process.exit(process.exitCode ?? 0);
+    throw err;
+  });
+}
+
 const interactive = Boolean(process.stdin.isTTY && process.stdout.isTTY);
 
 async function ask(question: string): Promise<boolean> {
