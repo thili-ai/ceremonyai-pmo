@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+*.tgz
+*.log
+
+# Secrets and local settings: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/

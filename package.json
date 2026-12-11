@@ -1,0 +1,52 @@
+{
+  "name": "ceremonyai-pmo",
+  "version": "0.1.0",
+  "description": "Plan a product with your own coding agent: brief, Red Team, charter, function design, user flows, UI mockups and a hand-off pack, as Markdown in your project.",
+  "keywords": [
+    "pmo",
+    "product-management",
+    "planning",
+    "brief",
+    "red-team",
+    "agent-skills",
+    "claude-code",
+    "skills",
+    "cli"
+  ],
+  "homepage": "https://github.com/thili-ai/ceremonyai-pmo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thili-ai/ceremonyai-pmo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thili-ai/ceremonyai-pmo/issues"
+  },
+  "author": "Thili Dot AI Private Limited",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "ceremony": "dist/src/bin.js"
+  },
+  "files": [
+    "dist/src",
+    "skills",
+    "docs/FORMATS.md",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.6.0"
+  }
+}
